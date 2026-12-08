@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// 路由外壳：M-02（/）与 M-04（/m04）共用同一项目，各页行为互不影响。
+// 路由外壳：M-02（/）、M-04（/m04）与 M-11（/m11）共用同一项目，各页行为互不影响。
 </script>
 
 <template>
@@ -7,6 +7,7 @@
     <nav class="topnav">
       <router-link to="/" class="nav-link">M-02 QuickAssist</router-link>
       <router-link to="/m04" class="nav-link">M-04 AskUser</router-link>
+      <router-link to="/m11" class="nav-link">M-11 Skill</router-link>
     </nav>
     <router-view />
   </div>
