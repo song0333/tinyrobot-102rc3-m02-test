@@ -1,0 +1,11 @@
+{
+  "name": "m07-test-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Minimal local Streamable HTTP MCP server for M-07 acceptance test (get-test-record)",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "zod": "^3.25.0"
+  }
+}

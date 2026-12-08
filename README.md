@@ -1,17 +1,49 @@
 # tinyrobot-102rc3-test
 
 TinyRobot `1.0.2-rc.3` 验收测试页（Vue 3 + TypeScript + Vite），
-测试员 SonyLeo。四个页面共用同一项目，各页行为互不影响：
+测试员 SonyLeo。五个页面共用同一项目，各页行为互不影响：
 
 | 页面 | 路由 | 内容 |
 | --- | --- | --- |
 | M-02 | `/` | QuickAssist（Monaco + 推荐服务） |
 | M-04 | `/m04` | AskUser（生产发布确认） |
+| M-07 | `m07/` 子目录（独立应用） | WebMCP + 远程 MCP 真实调用（见下） |
 | M-09 | `/m09` | 会话级 Skill 资源、恢复与隔离（release-helper） |
 | M-11 | `/m11` | Skill 未保存切换与编辑模式 |
 
 线上（Vercel，无模型 Key，仅作页面展示）：
 https://tinyrobot-102rc3-m02-test-song-liis-projects.vercel.app
+
+## M-07 本地运行
+
+M-07 是 `m07/` 子目录里的独立应用（TinyPro + TrChat，含 M-07 测试页），
+加一个本地测试 MCP 服务器。**测试目标是测试者自己的电脑**，不部署到
+Vercel（Vercel 上无 Key，也跑不了本地 MCP 服务器）。
+
+要求：Node 20+、pnpm。模型调用走你自己的 DashScope Key，每次调用都会
+消耗你的额度——开始测试前请先确认账户余额。
+
+```bash
+git clone https://github.com/song0333/tinyrobot-102rc3-m02-test.git
+cd tinyrobot-102rc3-m02-test/m07
+pnpm install
+cd mcp-server && pnpm install && cd ..
+# 在 m07/ 下新建 .env.local（只放自己电脑上，永不提交）：
+#   cp .env.local.example .env.local，然后填自己的 Key：
+#     VITE_ALIYUN_DASHSCOPE_KEY=<redacted>
+#   模型端点默认直连 DashScope，不用改；只有需要走代理时才加 VITE_QWEN_API_URL。
+# 另开一个终端启动测试 MCP 服务器：
+cd mcp-server && node server.mjs
+# 回到 m07/ 启动 mock 后端（8848）+ 开发服务器（3031）：
+pnpm run start:mock
+```
+
+打开 http://localhost:3031/vue-pro/m07-test，模拟登录
+`admin@no-reply.com` / `admin`，模型选 Qwen4 Max。
+
+本地检查清单（含四条的具体步骤、预期结果与通过标准）见
+[docs/m07-checklist.md](docs/m07-checklist.md)；完整说明见
+[m07/README.md](m07/README.md)。
 
 ## M-09 本地运行
 
