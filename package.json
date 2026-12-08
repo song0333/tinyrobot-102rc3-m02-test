@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "vue": "3.5.47",
+    "vue-router": "4.6.5",
     "@opentiny/tiny-robot": "1.0.2-rc.3",
     "@opentiny/tiny-robot-chat": "1.0.2-rc.3",
     "monaco-editor": "0.58.0"
