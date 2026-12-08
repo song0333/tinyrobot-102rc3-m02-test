@@ -230,6 +230,7 @@ const checks = ref([
   color: #1f2937;
   background: #f6f7f9;
   min-height: 100dvh;
+  text-align: left;
 }
 .card {
   background: #fff;
@@ -241,15 +242,18 @@ const checks = ref([
 h1 {
   font-size: 19px;
   margin: 0 0 4px;
+  text-align: center;
 }
 h2 {
   font-size: 16px;
   margin: 0 0 10px;
+  text-align: center;
 }
 .sub {
   margin: 0 0 8px;
   color: #475569;
   font-size: 14px;
+  text-align: center;
 }
 .mock-note {
   margin: 0;
@@ -259,6 +263,7 @@ h2 {
   border: 1px solid #fcd34d;
   border-radius: 8px;
   padding: 8px 10px;
+  text-align: left;
 }
 .hint {
   font-size: 13px;
@@ -347,6 +352,7 @@ h2 {
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   overflow: hidden;
+  text-align: left;
 }
 .check-row {
   display: flex;
@@ -378,6 +384,7 @@ h2 {
   background: #fff;
   display: flex;
   flex-direction: column;
+  text-align: left;
 }
 .assistant-bar {
   display: flex;
