@@ -2,7 +2,7 @@
 // 用法：先起 local-verify-server.mjs（端口 5197），再跑 node verify-m02.mjs
 import { chromium } from '/home/hatch/workspace/research_notes/bubble-virtual-scroll/measure-baseline/node_modules/playwright-core/index.mjs'
 
-const BASE = 'http://127.0.0.1:5197'
+const BASE = process.env.M02_BASE || 'http://127.0.0.1:5197'
 const results = []
 function check(name, ok, detail = '') {
   results.push({ name, ok, detail })
@@ -13,6 +13,10 @@ const browser = await chromium.launch({
   executablePath:
     process.env.CHROME_PATH ||
     '/home/hatch/.cache/ms-playwright/chromium-1187/chrome-linux/chrome',
+  // 走本机 egress 代理访问外网；127.0.0.1 不走代理
+  proxy: process.env.M02_BASE
+    ? { server: 'http://hatch-egress-proxy:3128', bypass: 'localhost,127.0.0.1' }
+    : undefined,
 })
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 } })
 page.on('pageerror', (e) => console.log('PAGE ERROR:', String(e).slice(0, 300)))
