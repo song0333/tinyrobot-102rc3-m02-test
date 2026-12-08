@@ -14,6 +14,9 @@ importers:
       '@opentiny/tiny-robot-chat':
         specifier: 1.0.2-rc.3
         version: 1.0.2-rc.3(dompurify@3.4.17)(markdown-it@15.0.3)(vue@3.5.47(typescript@6.0.3))(zod@4.6.7)
+      '@opentiny/tiny-robot-kit':
+        specifier: 1.0.2-rc.3
+        version: 1.0.2-rc.3(vue@3.5.47(typescript@6.0.3))
       monaco-editor:
         specifier: ^0.58.0
         version: 0.58.0
